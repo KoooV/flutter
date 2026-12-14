@@ -2,11 +2,6 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Cubit для управления режимом темы приложения (светлая / тёмная).
-///
-/// Текущее состояние — это значение [ThemeMode]. Режим сохраняется в
-/// `SharedPreferences`, чтобы при повторном запуске приложения сохранился
-/// выбор пользователя.
 class ThemeCubit extends Cubit<ThemeMode> {
   static const _prefsKey = 'theme_mode';
 
@@ -22,13 +17,11 @@ class ThemeCubit extends Cubit<ThemeMode> {
     }
   }
 
-  /// Переключает тему между светлой и тёмной.
   Future<void> toggleTheme() async {
     final next = state == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
     await _set(next);
   }
 
-  /// Устанавливает заданный режим темы.
   Future<void> setTheme(ThemeMode mode) async {
     if (state == mode) return;
     await _set(mode);
